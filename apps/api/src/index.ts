@@ -1,10 +1,15 @@
 import express from 'express';
+import path from 'node:path';
 import cors from 'cors';
 import 'dotenv/config';
 import { env } from './config/env.js';
 import { corsConfig } from './config/cors.js';
 import { errorHandler } from './middleware/error-middleware.js';
 import { userRoutes } from './features/users/index.js';
+import { soundRoutes } from './features/sounds/index.js';
+import { sessionRoutes } from './features/sessions/index.js';
+import { trainingPlanRoutes } from './features/training-plans/index.js';
+import { sessionController } from './features/sessions/index.js';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './features/auth/auth.js';
 
@@ -19,6 +24,9 @@ app.all('/api/auth/*', toNodeHandler(auth));
 // Body parsing middleware - AFTER Better Auth routes
 app.use(express.json());
 
+// Serve uploaded audio files statically
+app.use('/uploads', express.static(path.resolve('uploads')));
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
@@ -26,6 +34,12 @@ app.get('/api/health', (req, res) => {
 
 // Feature routes
 app.use('/api/users', userRoutes);
+app.use('/api/sounds', soundRoutes);
+app.use('/api/sessions', sessionRoutes);
+app.use('/api/training-plans', trainingPlanRoutes);
+
+// Stats routes
+app.get('/api/stats/dashboard', sessionController.dashboardStats);
 
 // Error handling
 app.use(errorHandler);

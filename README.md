@@ -1,6 +1,6 @@
-# React + Express Starter
+# Luna
 
-A production-ready full-stack starter application with React, Vite, Express, Neon Postgres, Better Auth, Drizzle ORM, and Shadcn UI.
+A production-ready full-stack Progressive Web App with React, Vite, Express, Neon Postgres, Better Auth, Drizzle ORM, and Shadcn UI.
 
 ## Features
 
@@ -10,6 +10,7 @@ A production-ready full-stack starter application with React, Vite, Express, Neo
 - 🗄️ **Neon Postgres** serverless database
 - 🛠️ **Drizzle ORM** for type-safe database queries
 - 🎭 **Shadcn UI** for beautiful components
+- 📱 **Progressive Web App** - installable with offline support
 - 🧪 **Vitest** for fast testing
 - 📦 **pnpm workspaces** monorepo structure
 - 🔒 **ESM modules** throughout
@@ -17,12 +18,15 @@ A production-ready full-stack starter application with React, Vite, Express, Neo
 ## Project Structure
 
 ```
-react-express-starter/
+luna/
 ├── apps/
-│   ├── web/          # React + Vite frontend
+│   ├── web/          # React + Vite PWA frontend
 │   └── api/          # Express backend
 ├── packages/
 │   └── shared/       # Shared types
+├── docs/             # Documentation
+│   ├── PWA_SETUP.md  # PWA setup and testing guide
+│   └── CLAUDE.md     # AI assistant instructions
 └── package.json      # Root workspace config
 ```
 
@@ -129,6 +133,13 @@ To add more Shadcn components:
 cd apps/web
 pnpm dlx shadcn@latest add [component-name]
 ```
+
+## Documentation
+
+Additional documentation is available in the `docs/` folder:
+
+- **[PWA Setup Guide](docs/PWA_SETUP.md)** - Complete guide for testing and deploying the Progressive Web App features
+- **[CLAUDE.md](docs/CLAUDE.md)** - Project-specific instructions for AI assistants
 
 ## License
 

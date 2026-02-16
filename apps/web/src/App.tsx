@@ -1,34 +1,24 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { LoginPage } from '@/pages/LoginPage';
-import { SignUpPage } from '@/pages/SignUpPage';
+import { BrowserRouter, Routes, Route } from 'react-router';
+import { Layout } from '@/components/Layout';
 import { DashboardPage } from '@/pages/DashboardPage';
-import { useAuth } from '@/hooks/useAuth';
-
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  return isAuthenticated ? <>{children}</> : <Navigate to="/login" />;
-}
+import { SoundsPage } from '@/pages/SoundsPage';
+import { SoundDetailPage } from '@/pages/SoundDetailPage';
+import { NewSoundPage } from '@/pages/NewSoundPage';
+import { SessionPage } from '@/pages/SessionPage';
+import { ProgressPage } from '@/pages/ProgressPage';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignUpPage />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <DashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/" element={<Navigate to="/dashboard" />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/sounds" element={<SoundsPage />} />
+          <Route path="/sounds/new" element={<NewSoundPage />} />
+          <Route path="/sounds/:id" element={<SoundDetailPage />} />
+          <Route path="/session/:soundId" element={<SessionPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
